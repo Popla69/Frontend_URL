@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(225, 45%, 4%);
+  --foreground: hsl(0, 0%, 95%);
+  --card: hsl(227, 42%, 6%);
+  --card-foreground: hsl(0, 0%, 95%);
+  --popover: hsl(225, 45%, 4%);
+  --popover-foreground: hsl(0, 0%, 95%);
+  --primary: hsl(262, 83%, 58%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(227, 42%, 6%);
+  --secondary-foreground: hsl(0, 0%, 95%);
+  --muted: hsl(227, 42%, 6%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --accent: hsl(262, 83%, 58%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(227, 39%, 15%);
+  --input: hsl(227, 42%, 8%);
+  --ring: hsl(262, 83%, 58%);
+  --chart-1: hsl(262, 83%, 58%);
+  --chart-2: hsl(173, 58%, 39%);
+  --chart-3: hsl(197, 37%, 24%);
+  --chart-4: hsl(43, 74%, 66%);
+  --chart-5: hsl(27, 87%, 67%);
+  --sidebar: hsl(227, 42%, 6%);
+  --sidebar-foreground: hsl(0, 0%, 95%);
+  --sidebar-primary: hsl(262, 83%, 58%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(227, 39%, 15%);
+  --sidebar-accent-foreground: hsl(0, 0%, 95%);
+  --sidebar-border: hsl(227, 39%, 15%);
+  --sidebar-ring: hsl(262, 83%, 58%);
+  
+  /* Custom cyber colors - darker theme */
+  --cyber-dark: hsl(225, 45%, 4%);
+  --cyber-darker: hsl(227, 42%, 6%);
+  --cyber-darkest: hsl(225, 40%, 2%);
+  --cyber-purple: hsl(262, 83%, 58%);
+  --cyber-purple-light: hsl(258, 84%, 67%);
+  --cyber-electric: hsl(268, 85%, 66%);
+  --cyber-bright: hsl(291, 84%, 61%);
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Courier New', monospace;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: hsl(225, 45%, 4%);
+  --foreground: hsl(0, 0%, 95%);
+  --card: hsl(227, 42%, 6%);
+  --card-foreground: hsl(0, 0%, 95%);
+  --popover: hsl(225, 45%, 4%);
+  --popover-foreground: hsl(0, 0%, 95%);
+  --primary: hsl(262, 83%, 58%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(227, 42%, 6%);
+  --secondary-foreground: hsl(0, 0%, 95%);
+  --muted: hsl(227, 42%, 6%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --accent: hsl(262, 83%, 58%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(227, 39%, 15%);
+  --input: hsl(227, 42%, 8%);
+  --ring: hsl(262, 83%, 58%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-cyber-dark text-foreground font-sans antialiased overflow-x-hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px var(--cyber-purple-light), 0 0 10px var(--cyber-purple-light), 0 0 15px var(--cyber-purple-light); }
+  to { box-shadow: 0 0 10px var(--cyber-purple-light), 0 0 20px var(--cyber-purple-light), 0 0 30px var(--cyber-purple-light); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes urlDrift {
+  0% { transform: translateX(-100vw) translateY(0px); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateX(100vw) translateY(-50px); opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px hsl(262, 83%, 58%), 0 0 10px hsl(262, 83%, 58%), 0 0 15px hsl(262, 83%, 58%); }
+  50% { box-shadow: 0 0 10px hsl(262, 83%, 58%), 0 0 20px hsl(262, 83%, 58%), 0 0 30px hsl(262, 83%, 58%); }
+}
+
+/* Utility classes */
+.glass-morphism {
+  background: rgba(124, 58, 237, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+}
+
+.glass-nav {
+  background: rgba(15, 15, 35, 0.3);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.glow-effect {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out;
+}
+
+.animate-sparkle {
+  animation: sparkle 3s linear infinite;
+}
+
+.animate-url-drift {
+  animation: urlDrift 15s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Background animation container */
+.url-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating-url {
+  position: absolute;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: rgba(139, 92, 246, 0.4);
+  animation: urlDrift 15s linear infinite;
+  white-space: nowrap;
+}
+
+.floating-url.phishing {
+  color: rgba(239, 68, 68, 0.5);
+}
+
+.floating-url.safe {
+  color: rgba(34, 197, 94, 0.5);
+}
+
+.sparkle {
+  position: absolute;
+  background: hsl(291, 84%, 61%);
+  border-radius: 50%;
+  animation: sparkle 3s linear infinite;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 10;
+}
+
+.hero-section {
+  background: transparent;
+  min-height: 80vh;
+}
+
+.section-card {
+  transition: all 0.3s ease;
+}
+
+.section-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+}
+
+.input-glow:focus {
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3), 0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+.status-indicator {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(227, 39%, 12%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(262, 83%, 58%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(258, 84%, 67%);
+}
